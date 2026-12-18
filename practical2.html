@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 2 – Basic Blog Webpage Using Semantic HTML</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="index.html">&larr; Back to Home</a>
+    <span class="who">Anmol Saini &middot; Roll No. 2610998515</span>
+  </div>
+
+  <main class="container">
+    <h1 class="page-title">Practical 2 – Basic Blog Webpage Using Semantic HTML</h1>
+    <div class="badges"><span class="badge">Lab 3–6</span><span class="badge">CO2</span><span class="badge">Chitkara University</span></div>
+
+    <section class="panel">
+      <h2>Practical Requirements</h2>
+      <ul>
+        <li>Create a basic blog webpage that includes a header, paragraph text, and both ordered and unordered lists.</li>
+        <li>Insert an image and add hyperlinks, including both internal (within the same website) and external (to other websites) links.</li>
+        <li>Structure the blog content using semantic HTML tags such as &lt;header&gt;, &lt;main&gt;, and &lt;footer&gt; for better readability and SEO.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Output</h2>
+      <p>Live output of the code below:</p>
+      <div class="actions"><a class="btn" href="demos/p2/index.html" target="_blank" rel="noopener">Open output in new tab</a></div>
+      <iframe class="preview" src="demos/p2/index.html" title="Output of Practical 2" loading="lazy"></iframe>
+    </section>
+
+    <section class="panel">
+      <h2>Source Code</h2>
+      <p>Keep all files below in the <strong>same folder</strong> (use the exact file names shown), then open <code>index.html</code> in any browser.</p>
+    <div class="code-block">
+      <div class="code-head">
+        <code>index.html</code>
+        <span>
+          <a class="btn secondary" href="demos/p2/index.html" download>Download</a>
+          <button class="btn" type="button" data-copy-target="code1">Copy</button>
+        </span>
+      </div>
+      <pre><code id="code1" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;A basic blog page built with semantic HTML5 tags.&quot;&gt;
+  &lt;title&gt;Practical 2 - Basic Blog Webpage&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- Semantic header: site title and internal navigation links --&gt;
+  &lt;header&gt;
+    &lt;h1&gt;My First HTML Blog&lt;/h1&gt;
+    &lt;nav&gt;
+      &lt;a href=&quot;#intro&quot;&gt;Introduction&lt;/a&gt; |
+      &lt;a href=&quot;#lists&quot;&gt;Lists&lt;/a&gt; |
+      &lt;a href=&quot;#links&quot;&gt;Useful Links&lt;/a&gt; |
+      &lt;a href=&quot;#footer&quot;&gt;Footer&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;!-- Semantic main: the primary content of the page --&gt;
+  &lt;main&gt;
+
+    &lt;article&gt;
+      &lt;section id=&quot;intro&quot;&gt;
+        &lt;h2&gt;Introduction to HTML&lt;/h2&gt;
+        &lt;img src=&quot;blog-cover.svg&quot; alt=&quot;Blog cover image with the text html&quot; width=&quot;600&quot;&gt;
+        &lt;p&gt;
+          HTML (HyperText Markup Language) is the standard language used to create
+          web pages. It describes the structure of a page using elements such as
+          headings, paragraphs, lists, images and links.
+        &lt;/p&gt;
+        &lt;p&gt;
+          Using semantic tags like &lt;code&gt;&amp;lt;header&amp;gt;&lt;/code&gt;,
+          &lt;code&gt;&amp;lt;main&amp;gt;&lt;/code&gt; and &lt;code&gt;&amp;lt;footer&amp;gt;&lt;/code&gt; makes a page easier
+          to read for people, easier to understand for screen readers and better
+          for search engine optimisation (SEO).
+        &lt;/p&gt;
+      &lt;/section&gt;
+
+      &lt;section id=&quot;lists&quot;&gt;
+        &lt;h2&gt;Lists in HTML&lt;/h2&gt;
+
+        &lt;h3&gt;Ordered List: Steps to create a web page&lt;/h3&gt;
+        &lt;ol&gt;
+          &lt;li&gt;Open a text editor such as VS Code or Notepad.&lt;/li&gt;
+          &lt;li&gt;Write the HTML code.&lt;/li&gt;
+          &lt;li&gt;Save the file with the .html extension.&lt;/li&gt;
+          &lt;li&gt;Open the file in a web browser.&lt;/li&gt;
+        &lt;/ol&gt;
+
+        &lt;h3&gt;Unordered List: Common HTML elements&lt;/h3&gt;
+        &lt;ul&gt;
+          &lt;li&gt;Headings (h1 to h6)&lt;/li&gt;
+          &lt;li&gt;Paragraphs (p)&lt;/li&gt;
+          &lt;li&gt;Lists (ol, ul, li)&lt;/li&gt;
+          &lt;li&gt;Images (img)&lt;/li&gt;
+          &lt;li&gt;Hyperlinks (a)&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;section id=&quot;links&quot;&gt;
+        &lt;h2&gt;Hyperlinks&lt;/h2&gt;
+        &lt;p&gt;
+          &lt;strong&gt;Internal links&lt;/strong&gt; move within the same website:
+          &lt;a href=&quot;#intro&quot;&gt;go back to the Introduction&lt;/a&gt;.
+        &lt;/p&gt;
+        &lt;p&gt;
+          &lt;strong&gt;External links&lt;/strong&gt; open other websites:
+        &lt;/p&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/HTML&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;MDN Web Docs - HTML&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href=&quot;https://www.w3.org/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;World Wide Web Consortium (W3C)&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/section&gt;
+    &lt;/article&gt;
+
+  &lt;/main&gt;
+
+  &lt;!-- Semantic footer: closing information of the page --&gt;
+  &lt;footer id=&quot;footer&quot;&gt;
+    &lt;p&gt;&amp;copy; 2026 My First HTML Blog. Created for the HTML practical file.&lt;/p&gt;
+    &lt;p&gt;&lt;a href=&quot;#intro&quot;&gt;Back to top&lt;/a&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+    <div class="code-block">
+      <div class="code-head">
+        <code>blog-cover.svg</code>
+        <span>
+          <a class="btn secondary" href="demos/p2/blog-cover.svg" download>Download</a>
+          <button class="btn" type="button" data-copy-target="code2">Copy</button>
+        </span>
+      </div>
+      <pre><code id="code2" class="language-xml">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;800&quot; height=&quot;300&quot; viewBox=&quot;0 0 800 300&quot;&gt;
+  &lt;defs&gt;
+    &lt;linearGradient id=&quot;bg&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;&gt;
+      &lt;stop offset=&quot;0&quot; stop-color=&quot;#1e3a8a&quot;/&gt;
+      &lt;stop offset=&quot;1&quot; stop-color=&quot;#0ea5e9&quot;/&gt;
+    &lt;/linearGradient&gt;
+  &lt;/defs&gt;
+  &lt;rect width=&quot;800&quot; height=&quot;300&quot; fill=&quot;url(#bg)&quot;/&gt;
+  &lt;text x=&quot;400&quot; y=&quot;145&quot; font-family=&quot;Arial, sans-serif&quot; font-size=&quot;56&quot; fill=&quot;#ffffff&quot; text-anchor=&quot;middle&quot; font-weight=&quot;bold&quot;&gt;&amp;lt;html&amp;gt;&lt;/text&gt;
+  &lt;text x=&quot;400&quot; y=&quot;200&quot; font-family=&quot;Arial, sans-serif&quot; font-size=&quot;24&quot; fill=&quot;#e0f2fe&quot; text-anchor=&quot;middle&quot;&gt;My First HTML Blog&lt;/text&gt;
+&lt;/svg&gt;</code></pre>
+    </div>
+    </section>
+
+    <div class="actions" style="margin-bottom:40px;"><a class="btn" href="index.html">&larr; Back to Home</a></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Anmol Saini &middot; Roll No. 2610998515 &middot; Chitkara University</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

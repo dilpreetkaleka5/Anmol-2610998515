@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 6 – Responsive Navigation Bar Using Flexbox and Media Queries</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="index.html">&larr; Back to Home</a>
+    <span class="who">Anmol Saini &middot; Roll No. 2610998515</span>
+  </div>
+
+  <main class="container">
+    <h1 class="page-title">Practical 6 – Responsive Navigation Bar Using Flexbox and Media Queries</h1>
+    <div class="badges"><span class="badge">Lab 17–20</span><span class="badge">CO3</span><span class="badge">Chitkara University</span></div>
+
+    <section class="panel">
+      <h2>Practical Requirements</h2>
+      <ul>
+        <li>Design a responsive navigation bar using Flexbox properties such as justify-content and align-items.</li>
+        <li>Implement media queries to ensure the layout adapts correctly on different screen sizes like mobile and desktop.</li>
+        <li>Apply responsive design techniques using properties like min-width, max-width, and include the viewport meta tag for mobile optimization.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Output</h2>
+      <p>Live output of the code below:</p>
+      <div class="actions"><a class="btn" href="demos/p6/index.html" target="_blank" rel="noopener">Open output in new tab</a></div>
+      <iframe class="preview" src="demos/p6/index.html" title="Output of Practical 6" loading="lazy"></iframe>
+    </section>
+
+    <section class="panel">
+      <h2>Source Code</h2>
+      <p>Copy the code below into a file named <code>index.html</code> and open it in any browser.</p>
+    <div class="code-block">
+      <div class="code-head">
+        <code>index.html</code>
+        <span>
+          <a class="btn secondary" href="demos/p6/index.html" download>Download</a>
+          <button class="btn" type="button" data-copy-target="code1">Copy</button>
+        </span>
+      </div>
+      <pre><code id="code1" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;!-- Viewport meta tag: required for mobile optimisation --&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Practical 6 - Responsive Navigation Bar&lt;/title&gt;
+  &lt;style&gt;
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1f2937;
+    }
+
+    /* ---------- Flexbox navigation bar ---------- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;   /* logo left, menu right */
+      align-items: center;              /* vertical centring */
+      background: #1e3a8a;
+      padding: 0 24px;
+    }
+    .logo {
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: bold;
+      padding: 16px 0;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 6px;
+    }
+    .nav-links a {
+      display: block;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 18px 16px;
+    }
+    .nav-links a:hover { background: #3b82f6; }
+
+    /* ---------- Page content with min-width / max-width ---------- */
+    .container {
+      width: 90%;
+      max-width: 1000px;    /* never wider than 1000px */
+      min-width: 280px;     /* never narrower than 280px */
+      margin: 24px auto;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .card {
+      flex: 1 1 280px;      /* grow, shrink, base width */
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    img.responsive {
+      max-width: 100%;      /* image never overflows its container */
+      height: auto;
+    }
+
+    /* ---------- Media queries ---------- */
+    /* Tablets and smaller */
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; padding: 0; }
+      .nav-links { flex-direction: column; width: 100%; gap: 0; }
+      .nav-links a { text-align: center; border-top: 1px solid #3b5bb5; }
+    }
+
+    /* Mobile phones */
+    @media (max-width: 480px) {
+      .logo { font-size: 18px; }
+      .container { width: 96%; }
+    }
+
+    /* Desktop */
+    @media (min-width: 769px) {
+      .card { background: #f8fafc; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;nav class=&quot;navbar&quot;&gt;
+    &lt;div class=&quot;logo&quot;&gt;MyWebsite&lt;/div&gt;
+    &lt;ul class=&quot;nav-links&quot;&gt;
+      &lt;li&gt;&lt;a href=&quot;#home&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#services&quot;&gt;Services&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;h1 id=&quot;home&quot;&gt;Responsive Layout with Flexbox&lt;/h1&gt;
+    &lt;p&gt;
+      Resize the browser window. Above 768px the menu is horizontal; at 768px
+      or below it stacks vertically for mobile screens.
+    &lt;/p&gt;
+
+    &lt;div class=&quot;cards&quot;&gt;
+      &lt;div class=&quot;card&quot; id=&quot;about&quot;&gt;
+        &lt;h2&gt;About&lt;/h2&gt;
+        &lt;p&gt;Cards use &lt;code&gt;flex: 1 1 280px&lt;/code&gt;, so they wrap on small screens.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;card&quot; id=&quot;services&quot;&gt;
+        &lt;h2&gt;Services&lt;/h2&gt;
+        &lt;p&gt;The container uses &lt;code&gt;max-width&lt;/code&gt; and &lt;code&gt;min-width&lt;/code&gt;.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;card&quot; id=&quot;contact&quot;&gt;
+        &lt;h2&gt;Contact&lt;/h2&gt;
+        &lt;p&gt;The viewport meta tag makes the page scale properly on phones.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+    </section>
+
+    <div class="actions" style="margin-bottom:40px;"><a class="btn" href="index.html">&larr; Back to Home</a></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Anmol Saini &middot; Roll No. 2610998515 &middot; Chitkara University</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
